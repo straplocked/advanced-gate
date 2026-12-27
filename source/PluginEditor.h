@@ -1,0 +1,64 @@
+/*
+ * Advanced Gate - Open-source gate and expander plugin
+ * Copyright (C) 2026 Advanced Gate contributors
+ * SPDX-License-Identifier: GPL-3.0-or-later
+ *
+ * This program is free software: you can redistribute it and/or modify
+ * it under the terms of the GNU General Public License as published by
+ * the Free Software Foundation, either version 3 of the License, or
+ * (at your option) any later version.
+ */
+
+#pragma once
+
+#include "PluginProcessor.h"
+#include "ui/components/GateDisplay.h"
+#include "ui/components/CompactMeters.h"
+#include "ui/components/BottomControlStrip.h"
+#include "ui/components/HeaderToolbar.h"
+#include "ui/components/PresetBrowserPanel.h"
+#include "ui/help/HelpOverlay.h"
+#include "ui/LookAndFeel/AdvancedGateLookAndFeel.h"
+#include <juce_gui_extra/juce_gui_extra.h>
+#include <juce_opengl/juce_opengl.h>
+
+class AdvancedGateEditor : public juce::AudioProcessorEditor,
+                                 public pfs::PresetDropTarget
+{
+public:
+    explicit AdvancedGateEditor (AdvancedGateProcessor&);
+    ~AdvancedGateEditor() override;
+
+    void paint (juce::Graphics&) override;
+    void resized() override;
+    bool keyPressed (const juce::KeyPress& key) override;
+
+    // Compact: controls and slim meters only
+    void setCompact (bool shouldBeCompact);
+    bool isCompact() const { return compact; }
+    BottomControlStrip& getControlStrip() { return controlStrip; }
+
+private:
+    void updateSizeLimits();
+    int getStripHeight() const;
+    int getCompactHeight() const;
+
+    AdvancedGateProcessor& processor;
+    AdvancedGateLookAndFeel lookAndFeel;
+
+    HeaderToolbar headerToolbar;
+    GateDisplay gateDisplay;
+    CompactMeters compactMeters;
+    BottomControlStrip controlStrip;
+    PresetBrowserPanel presetBrowser;
+    HelpOverlay helpOverlay;
+
+    bool compact = false;
+    juce::ParameterAttachment compactAttachment;
+    int fullHeight = 0;             // to go back to from compact mode
+
+    static constexpr int kHeaderHeight = 36;
+    static constexpr int kMinWidth = 860, kMaxWidth = 1800, kMinHeight = 495, kMaxHeight = 1350;
+
+    JUCE_DECLARE_NON_COPYABLE_WITH_LEAK_DETECTOR (AdvancedGateEditor)
+};
