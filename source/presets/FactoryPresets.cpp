@@ -165,7 +165,7 @@ std::vector<pfs::Preset> FactoryPresets::getAll()
     add ("Pump on the Beat", "Ducking", "The track breathes on every beat without a sidechain.",
          { .style = Style::Ducking, .threshold = -20, .ratio = hard, .range = 14, .attack = 2, .hold = 0, .release = 260, .more = pulses (quarter, square, 12) });
     add ("Talkback Mute", "Ducking", "On the monitors: set the trigger to External and send it the talkback mic.",
-         { .style = Style::Ducking, .threshold = -40, .ratio = hard, .range = 30, .attack = 10, .hold = 500, .release = 400 });
+         { .style = Style::Ducking, .threshold = -40, .ratio = hard, .range = 26, .attack = 10, .hold = 500, .release = 400 });
 
     //==========================================================================
     add ("Drum Punch Up", "Upward", "Makes the hits louder and leaves the rest alone. Range is the most it adds.",

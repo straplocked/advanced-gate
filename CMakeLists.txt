@@ -79,6 +79,17 @@ if(HAS_CLAP)
     )
 endif()
 
+# JUCE signs the VST3 and the AU for use on this Mac. Do the same for the rest.
+if(APPLE)
+    foreach(format IN ITEMS CLAP Standalone)
+        if(TARGET AdvancedGate_${format})
+            add_custom_command(TARGET AdvancedGate_${format} POST_BUILD
+                COMMAND codesign --force --sign - "$<TARGET_BUNDLE_DIR:AdvancedGate_${format}>"
+                VERBATIM)
+        endif()
+    endforeach()
+endif()
+
 # --- Binary Data (fonts) ---
 
 # --- Source Files ---

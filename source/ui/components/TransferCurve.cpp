@@ -95,7 +95,7 @@ void TransferCurve::paint (juce::Graphics& g)
     g.drawLine ({ position (kMinDB, kMinDB), position (kMaxDB, kMaxDB) }, 1.0f);
 
     g.setColour (ColourPalette::thresholdLine().withAlpha (0.35f));
-    g.drawVerticalLine ((int) position (settings.threshold, 0.0f).x, area.getY(), area.getBottom());
+    g.drawVerticalLine ((int) position (settings.threshold, 0.0f).x, area.getY(), area.getBottom() - 14.0f);   // not through the labels
 
     g.setColour (ColourPalette::transferCurve().withAlpha (0.6f));
     g.fillPath (openCurve);
