@@ -14,7 +14,7 @@
 
 **Windows**: Visual Studio 2022 with C++ workload.
 
-**Linux**: GCC 12+ or Clang 14+. Additional packages: `libasound2-dev`, `libfreetype6-dev`, `libx11-dev`, `libxrandr-dev`, `libxcursor-dev`, `libxinerama-dev`.
+**Linux**: GCC 12+ or Clang 14+. Additional packages: `libasound2-dev`, `libfreetype6-dev`, `libx11-dev`, `libxrandr-dev`, `libxcursor-dev`, `libxinerama-dev`, `libgl1-mesa-dev`, `libxcomposite-dev`.
 
 ## Quick Start
 
@@ -41,7 +41,6 @@ cmake --build build
 cmake -B build -DADVANCED_GATE_BUILD_TESTS=ON
 cmake --build build --target AdvancedGateTests
 ./build/tests/AdvancedGateTests                          # unit tests (exit code 1 on failure)
-./build/tests/AdvancedGateTests AdvancedGateBench  # optional CPU benchmark
 ```
 
 Tests are JUCE `UnitTest`s in `tests/` that link the plugin's shared-code library.
@@ -112,7 +111,7 @@ cmake -B build
 cmake --build build
 ```
 
-CLAP features: `audio-effect`, `compressor`, `dynamics`.
+CLAP features: `audio-effect`, `gate`, `expander`.
 
 ## AAX Support (Pro Tools)
 
