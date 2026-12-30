@@ -32,10 +32,26 @@ AdvancedGateProcessor::AdvancedGateProcessor()
     {
         parameterUndo->performAsOneStep (change);
     });
+
+    pfs::SettingsPublisher::Plugin plugin;
+    plugin.controls = { ParamIDs::kThreshold, ParamIDs::kRange, ParamIDs::kRelease, ParamIDs::kStyle, ParamIDs::kAttack,
+                        ParamIDs::kHold, ParamIDs::kHysteresis, ParamIDs::kRatio, ParamIDs::kLookahead, ParamIDs::kSCExternal,
+                        ParamIDs::kMix, ParamIDs::kOutputGain };
+    plugin.shortNames = { "", "", "", "", "", "", "", "", "", "Ext. Key", "", "Output" };
+    plugin.units = { " dB", " dB", " ms", "", " ms", " ms", " dB", ":1", " ms", "", " %", " dB" };
+    plugin.bypass = ParamIDs::kBypass;
+    plugin.hostTrack = &hostTrack;
+    plugin.describe = [this] (pfs::link::InstanceState& state)
+    {
+        state.hasReduction = 1;
+        state.reductionDb = gateEngine.getMeterData().getReduction();
+    };
+    settingsPublisher = std::make_unique<pfs::SettingsPublisher> (trackLink, apvts, undoManager, presetManager, plugin);
 }
 
 AdvancedGateProcessor::~AdvancedGateProcessor()
 {
+    settingsPublisher.reset();
     presetManager.setUndoableChangeHandler (nullptr);
     parameterUndo.reset();
 }

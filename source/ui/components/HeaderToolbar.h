@@ -27,10 +27,12 @@ public:
     void paint (juce::Graphics& g) override;
     void resized() override;
 
-    std::function<void()> onPresetNameClicked;
-    std::function<void (bool)> onCompactChanged;
+    /** Opens the plugins of all tracks: see pfs::ScaledEditor::addAllPlugins(). */
+    juce::TextButton& getAllButton() { return allButton; }
 
-    void setCompact (bool compact) { compactButton.setToggleState (compact, juce::dontSendNotification); }
+    std::function<void()> onPresetNameClicked;
+    std::function<void (juce::Component&)> onViewClicked;
+
     void updateABText();
 
 
@@ -55,7 +57,8 @@ private:
     juce::TextButton copyABButton { "A>B" };
     juce::TextButton midiLearnButton { "MIDI" };
     juce::TextButton bypassButton { "Bypass" };
-    juce::TextButton compactButton { "Mini" };
+    juce::TextButton viewButton { "View" };
+    juce::TextButton allButton { "All" };
 
     // APVTS attachments
     std::unique_ptr<juce::AudioProcessorValueTreeState::ButtonAttachment> deltaAttachment, bypassAttachment;
