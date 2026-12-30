@@ -10,6 +10,8 @@
 #include <pfs_test/pfs_test.h>
 #include <pfs_test/Presets.h>
 #include <pfs_test/TrackLink.h>
+#include <pfs_test/Window.h>
+#include <pfs_test/AllPlugins.h>
 #include "PluginProcessor.h"
 #include "parameters/ParameterIDs.h"
 
@@ -106,3 +108,5 @@ namespace
 static pfs::test::ConformanceTests conformanceTests (makeConfig());
 static pfs::test::TrackLinkTests<AdvancedGateProcessor> trackLinkTests ("AdvancedGate");
 static pfs::test::PresetTests<AdvancedGateProcessor> presetTests ("AdvancedGate", "ratio", { "Synth Played by MIDI" });
+static pfs::test::WindowTests<AdvancedGateProcessor> windowTests ("AdvancedGate");
+static pfs::test::AllPluginsTests<AdvancedGateProcessor> allPluginsTests ("AdvancedGate");

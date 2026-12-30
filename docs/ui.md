@@ -21,7 +21,7 @@
 
 On the Sidechain tab, double-click the graph to add a band, drag it to move it, and use the mouse wheel for its Q.
 
-**Mini** hides the display and keeps the controls and slim meters:
+**View** has the window sizes, bigger text and controls, and the mini view, which hides the display and keeps the controls and slim meters:
 
 ![Mini view](images/compact-mode.png)
 

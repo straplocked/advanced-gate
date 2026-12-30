@@ -25,8 +25,9 @@ A gate and expander plugin built with [JUCE 8](https://juce.com/). It keeps blee
 - **Mix, separate dry level and wet pan,** and Delta to hear only what is removed
 - **Oversampling** up to 32x
 - **45 presets** for drums, vocals, talk and comedy, guitars, bass, synths, rhythm, ducking and upward expansion. Save, share and import your own
-- **Undo, A/B, MIDI learn, Mini view, resizable window, help on hover**
+- **Undo, A/B, MIDI learn, View menu (mini view, sizes, bigger text and controls), help on hover**
 - **Track link:** shares its spectrum, so Advanced EQ and Advanced MB can show where tracks mask each other
+- **[All plugins in one window](https://github.com/straplocked/pfs-core/blob/main/docs/all-plugins.md):** see and change the Advanced plugins of every track from here
 
 | Sidechain | Host sync |
 |---|---|
